@@ -1,0 +1,34 @@
+/* body {
+  background-image: url('images/kucing.webp');
+  background-repeat: no-repeat;
+  background-size: cover;
+} */
+
+/* Tag Selector */
+h2 {
+  color: yellow;
+  background-color: black;
+}
+
+/* Id Selector */
+#h3_php {
+  background-color: red;
+  color: white;
+}
+
+/* Class Selector */
+.h4_java {
+  font-size: 100px;
+  color: orange;
+}
+
+#h2_react {
+  color: blueviolet;
+}
+
+#box-01 {
+  background-color: black;
+  color: orange;
+  width: 50vw;
+  height: 300px;
+}
