@@ -1,0 +1,42 @@
+#container {
+  display: grid;
+  background-color: azure;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 10px;
+}
+
+#container div {
+  background-color: antiquewhite;
+}
+
+#container div:nth-child(even) {
+  background-color: burlywood;
+}
+
+#wrapper {
+  height: 500px;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+}
+
+#wrapper div {
+  background-color: blueviolet;
+}
+
+#wrapper div:nth-child(even) {
+  background-color: yellow;
+}
+
+#wrapper #card-01 {
+  grid-column-start: 1;
+  grid-column-end: 4;
+}
+
+#wrapper #card-02 {
+  grid-column: 4/11;
+}
+
+#wrapper #card-03 {
+  grid-column: 1/5;
+}
