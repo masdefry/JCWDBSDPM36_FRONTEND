@@ -1,7 +1,29 @@
+'use client';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useFormik } from 'formik';
+import { loginSchema } from '@/features/login/schemas/loginSchema';
+import { axiosInstance } from '@/utils/axios-instance';
 
 export default function Page() {
+  const formik = useFormik({
+    initialValues: {
+      email: '',
+      password: '',
+    },
+    validationSchema: loginSchema,
+    onSubmit: async (values) => {
+      try {
+        // POST & PUT & PATCH: req.query, req.params, req.body, req.headers
+        // GET & DELETE      : req.quer, req.params, req.headers
+        await axiosInstance.post('/api/auth/login', {
+          email: values?.email,
+          password: values?.password,
+        });
+      } catch (error) {}
+    },
+  });
+
   return (
     <div className='grid grid-cols-2 min-h-screen'>
       <div className='relative col-span-2 sm:col-span-1'>
@@ -37,7 +59,11 @@ export default function Page() {
                 type='text'
                 className='w-full border-b border-gray-300 focus:border-black outline-none pb-2'
                 placeholder=''
+                name='email'
+                onChange={formik?.handleChange}
+                value={formik?.values?.email}
               />
+              <p className='text-xs text-red-700'>{formik?.errors?.email}</p>
             </div>
 
             {/* Password */}
@@ -50,7 +76,14 @@ export default function Page() {
                   type='password'
                   className='w-full border-b border-gray-300 focus:border-black outline-none pb-2 pr-8'
                   placeholder=''
+                  name='password'
+                  onChange={formik?.handleChange}
+                  value={formik?.values?.password}
                 />
+                <p className='text-xs text-red-700'>
+                  {formik?.errors?.password}
+                </p>
+
                 <button
                   type='button'
                   className='absolute right-0 top-0 text-gray-500 text-sm h-full'
@@ -63,9 +96,7 @@ export default function Page() {
             {/* Checkbox */}
             <div className='flex justify-between gap-2 mt-2'>
               <span className='flex items-center gap-1'>
-                <input
-                  type='checkbox'
-                />
+                <input type='checkbox' />
                 <p className='text-sm text-gray-600'>Remember me</p>
               </span>
               <span>
